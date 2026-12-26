@@ -1,0 +1,55 @@
+server:
+  port: 18080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: wechatpay-v3-sim
+  main:
+    banner-mode: off
+
+sim:
+  storage:
+    db-path: data/wechatpay-sim.db
+    busy-timeout-ms: 5000
+    pool-size: 5
+  key-mode: PUBLIC_KEY
+  admin-token: ${SIM_ADMIN_TOKEN:}
+  auth:
+    timestamp-tolerance-seconds: 300
+    nonce-cache-seconds: 300
+  demo-fixture-dir: fixtures/dev
+  demo-merchant:
+    project-key: demo
+    project-token: sim_demo_token_7f3c9a2e5b1d4c60
+    app-id: wx0000000000000001
+    mch-id: "1900000001"
+    merchant-serial-no: 5A1B2C3D4E5F60718293A4B5C6D7E8F901234567
+    pub-key-id: PUB_KEY_ID_00000000000000000000000000000001
+    api-v3-key: 0123456789abcdef0123456789abcdef
+  notify:
+    allowed-cidrs:
+      - 127.0.0.0/8
+      - 10.0.0.0/8
+      - 172.16.0.0/12
+      - 192.168.0.0/16
+    allow-hosts:
+      - host.docker.internal
+    allowed-ports:
+      - 80
+      - 443
+      - 8080
+    max-attempts: 5
+    retry-intervals-ms:
+      - 1000
+      - 2000
+      - 5000
+      - 10000
+    timeout-ms: 5000
+    worker-threads: 4
+  scheduler:
+    poll-interval-ms: 200
