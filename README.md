@@ -59,7 +59,7 @@ wechatpay-v3-sim/
 ├── Dockerfile                       # 多阶段构建可执行 jar 镜像
 ├── docker-compose.yml               # 单容器 + 持久化数据卷
 ├── db/schema.sql                    # SQLite 建表脚本（启动时自动执行，仅嵌入式 SQLite 适用）
-├── docs/                            # 需求与实施规划文档
+├── docs/                            # 需求规划与接入指南（docs/integration-guide.md）
 ├── fixtures/dev/                    # demo 项目固定密钥、参数与 README
 ├── scripts/smoke-test.sh            # 冒烟脚本：健康检查、下单、推进支付
 └── src/
@@ -135,6 +135,7 @@ JsapiService jsapiService = new JsapiService.Builder().config(config).httpClient
 3. 自研 HTTP 客户端按 APIv3 规则签名，并在请求头携带 `Wechatpay-Serial: <商户公钥 ID>`；缺失或不匹配返回 400。
 4. 回调接收端使用 `RSAPublicKeyNotificationConfig` + `NotificationParser` 验签解密，处理成功返回 HTTP 200 或 204；`notify_url` 必须位于允许的 CIDR/主机/端口内且不做 3xx 跳转。
 5. 测试用例统一顺序：设置规则 → 下单 → 控制面推进 → 校验业务状态与回调。规则在订单或退款创建时快照，需在创建单据前设置；跨项目访问返回 404。
+6. 新项目完整接入步骤、客户端配置、回调示例、测试配方与排障见 [docs/integration-guide.md](docs/integration-guide.md)。
 
 ### 场景规则设置示例
 
